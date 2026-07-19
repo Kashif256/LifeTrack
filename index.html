@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeTrack | Habit Tracker</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i>
+            <h2>LifeTrack</h2>
+        </div>
+
+        <button id="themeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>Hello 👋</h1>
+
+        <p id="todayDate"></p>
+
+        <div class="progress-card">
+
+            <h3>Today's Progress</h3>
+
+            <div class="progress-bar">
+
+                <div class="progress"></div>
+
+            </div>
+
+            <h2 id="progressText">0%</h2>
+
+        </div>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="card">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h2 id="totalHabits">0</h2>
+
+            <p>Total Habits</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h2 id="completedHabits">0</h2>
+
+            <p>Completed</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-fire"></i>
+
+            <h2 id="streak">0</h2>
+
+            <p>Day Streak</p>
+
+        </div>
+
+    </section>
+
+    <!-- Habit Section -->
+
+    <section class="habit-section">
+
+        <div class="habit-header">
+
+            <h2>My Habits</h2>
+
+            <button id="addHabitBtn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Habit
+
+            </button>
+
+        </div>
+
+        <div id="habitList">
+
+            <!-- Habits appear here -->
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <h2>Statistics</h2>
+
+        <canvas id="habitChart"></canvas>
+
+    </section>
+
+    <!-- History -->
+
+    <section class="history">
+
+        <h2>Recent History</h2>
+
+        <div id="historyList">
+
+            No history yet.
+
+        </div>
+
+    </section>
+
+    <!-- Popup -->
+
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <h2>Add New Habit</h2>
+
+            <input
+            type="text"
+            id="habitName"
+            placeholder="Habit Name">
+
+            <select id="habitCategory">
+
+                <option>Health</option>
+
+                <option>Study</option>
+
+                <option>Fitness</option>
+
+                <option>Spiritual</option>
+
+                <option>Personal</option>
+
+            </select>
+
+            <div class="popup-buttons">
+
+                <button id="saveHabit">
+
+                    Save
+
+                </button>
+
+                <button id="closePopup">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script src="js/storage.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
