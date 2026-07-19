@@ -36,7 +36,7 @@
 
     <section class="hero">
 
-        <h1>Hello 👋</h1>
+        <h1 id="greeting">Good Morning 👋</h1>
 
         <p id="todayDate"></p>
 
@@ -56,47 +56,64 @@
 
     </section>
 
+    <section class="welcome-card">
+
+    <h2>Welcome Back 👋</h2>
+
+    <p>
+        Stay consistent.
+        Small habits create big results.
+    </p>
+
+</section>
+
     <!-- Dashboard -->
 
     <section class="dashboard">
 
-        <div class="card">
+    <div class="card">
+        <i class="fa-solid fa-list-check"></i>
+        <h2 id="totalHabits">0</h2>
+        <p>Total Habits</p>
+    </div>
 
-            <i class="fa-solid fa-list-check"></i>
+    <div class="card">
+        <i class="fa-solid fa-circle-check"></i>
+        <h2 id="completedHabits">0</h2>
+        <p>Completed Today</p>
+    </div>
 
-            <h2 id="totalHabits">0</h2>
+    <div class="card">
+        <i class="fa-solid fa-fire"></i>
+        <h2 id="streak">0</h2>
+        <p>Current Streak</p>
+    </div>
 
-            <p>Total Habits</p>
+    <div class="card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h2 id="completionRate">0%</h2>
+        <p>Completion Rate</p>
+    </div>
 
-        </div>
+    <div class="card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2 id="todayHabits">0</h2>
+        <p>Today's Habits</p>
+    </div>
 
-        <div class="card">
+    <div class="card">
+        <i class="fa-solid fa-trophy"></i>
+        <h2 id="bestStreak">0</h2>
+        <p>Best Streak</p>
+    </div>
 
-            <i class="fa-solid fa-circle-check"></i>
-
-            <h2 id="completedHabits">0</h2>
-
-            <p>Completed</p>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-fire"></i>
-
-            <h2 id="streak">0</h2>
-
-            <p>Day Streak</p>
-
-        </div>
-
-    </section>
+</section>
 
     <!-- Habit Section -->
 
     <section class="habit-section">
 
-        <div class="habit-header">
+        <input type="text" id="searchHabit" placeholder="🔍 Search Habit">
 
             <h2>My Habits</h2>
 
@@ -132,15 +149,29 @@
 
     <section class="history">
 
-        <h2>Recent History</h2>
+    <div class="history-header">
 
-        <div id="historyList">
+        <h2>History</h2>
 
-            No history yet.
+        <div class="history-buttons">
+
+            <button onclick="renderHistory(7)">7 Days</button>
+
+            <button onclick="renderHistory(30)">30 Days</button>
+
+            <button onclick="renderHistory(90)">3 Months</button>
 
         </div>
 
-    </section>
+    </div>
+
+    <div id="historyList">
+
+        No history available.
+
+    </div>
+
+</section>
 
     <!-- Popup -->
 
@@ -189,9 +220,8 @@
 
     </div>
     <script src="js/storage.js"></script>
-
+    <script src="js/history.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script src="script.js"></script>
 
 </body>

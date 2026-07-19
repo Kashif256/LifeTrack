@@ -1,13 +1,13 @@
-// ============================
-// LifeTrack - Habit Tracker
-// ============================
+// ===============================
+// LifeTrack - Main Script
+// ===============================
 
 // Elements
 const todayDate = document.getElementById("todayDate");
 const addHabitBtn = document.getElementById("addHabitBtn");
 const popup = document.getElementById("popup");
 const closePopup = document.getElementById("closePopup");
-const saveHabit = document.getElementById("saveHabit");
+const saveHabitBtn = document.getElementById("saveHabit");
 
 const habitName = document.getElementById("habitName");
 const habitCategory = document.getElementById("habitCategory");
@@ -17,105 +17,156 @@ const habitList = document.getElementById("habitList");
 const totalHabits = document.getElementById("totalHabits");
 const completedHabits = document.getElementById("completedHabits");
 const streak = document.getElementById("streak");
+const completionRate =
+document.getElementById("completionRate");
 
-const progress = document.querySelector(".progress");
+const todayHabits =
+document.getElementById("todayHabits");
+
+const bestStreak =
+document.getElementById("bestStreak");
+
+const progressBar = document.querySelector(".progress");
 const progressText = document.getElementById("progressText");
 
 const themeBtn = document.getElementById("themeBtn");
 
-// ----------------------------
-// Today's Date
-// ----------------------------
+// ----------------------
+// Load Data
+// ----------------------
 
-const today = new Date();
+let habits = JSON.parse(localStorage.getItem("lifetrack")) || [];
 
-todayDate.innerHTML = today.toDateString();
+// ----------------------
+// Date
+// ----------------------
 
-// ----------------------------
-// Local Storage
-// ----------------------------
+todayDate.textContent = new Date().toDateString();
 
-let habits = JSON.parse(localStorage.getItem("habits")) || [];
-
-// ----------------------------
+// ----------------------
 // Popup
-// ----------------------------
+// ----------------------
 
-addHabitBtn.onclick = () => {
+addHabitBtn.addEventListener("click", () => {
     popup.style.display = "flex";
-};
+});
 
-closePopup.onclick = () => {
+closePopup.addEventListener("click", () => {
     popup.style.display = "none";
-};
+});
 
-// ----------------------------
+window.addEventListener("click", (e) => {
+    if (e.target === popup) {
+        popup.style.display = "none";
+    }
+});
+
+// ----------------------
 // Save Habit
-// ----------------------------
+// ----------------------
 
-saveHabit.onclick = () => {
+saveHabitBtn.addEventListener("click", () => {
 
-    if(habitName.value.trim() === ""){
-        alert("Enter Habit Name");
+    const name = habitName.value.trim();
+
+    if (!name) {
+        alert("Please enter a habit.");
         return;
     }
 
     habits.push({
-        name: habitName.value,
+        id: Date.now(),
+        name: name,
         category: habitCategory.value,
-        completed:false
+        completed: false,
+        created: new Date().toISOString()
     });
 
-    localStorage.setItem("habits",JSON.stringify(habits));
+    saveData();
 
-    habitName.value="";
+    habitName.value = "";
 
-    popup.style.display="none";
+    popup.style.display = "none";
 
     renderHabits();
 
+});
+
+// ----------------------
+// Save Local Storage
+// ----------------------
+
+function saveData() {
+
+    localStorage.setItem("lifetrack", JSON.stringify(habits));
+
+    // Save today's history
+    if (typeof saveTodayHistory === "function") {
+        saveTodayHistory();
+    }
+
 }
 
-// ----------------------------
+// ----------------------
 // Render Habits
-// ----------------------------
+// ----------------------
 
-function renderHabits(){
+function renderHabits() {
 
-    habitList.innerHTML="";
+    habitList.innerHTML = "";
 
-    habits.forEach((habit,index)=>{
+    habits.forEach(habit => {
 
-        const div=document.createElement("div");
+        const card = document.createElement("div");
 
-        div.className="habit";
+        card.className = "habit";
 
-        div.innerHTML=`
+        card.innerHTML = `
+            <div class="habit-left">
 
-        <div class="habit-left">
+                <input
+                    type="checkbox"
+                    ${habit.completed ? "checked" : ""}
+                >
 
-            <input
-            type="checkbox"
-            ${habit.completed ? "checked":""}
-            onchange="toggleHabit(${index})">
+                <div>
 
-            <div>
+                    <h3>${habit.name}</h3>
 
-                <h3>${habit.name}</h3>
+                    <small>${habit.category}</small>
 
-                <small>${habit.category}</small>
+                </div>
 
             </div>
 
-        </div>
-
-        <i
-        class="fa-solid fa-trash delete"
-        onclick="deleteHabit(${index})"></i>
-
+            <button class="delete">Delete</button>
         `;
 
-        habitList.appendChild(div);
+        const checkbox = card.querySelector("input");
+
+        checkbox.addEventListener("change", () => {
+
+            habit.completed = checkbox.checked;
+
+            saveData();
+
+            updateDashboard();
+
+        });
+
+        const deleteBtn = card.querySelector(".delete");
+
+        deleteBtn.addEventListener("click", () => {
+
+            habits = habits.filter(h => h.id !== habit.id);
+
+            saveData();
+
+            renderHabits();
+
+        });
+
+        habitList.appendChild(card);
 
     });
 
@@ -123,100 +174,70 @@ function renderHabits(){
 
 }
 
-// ----------------------------
-// Toggle Habit
-// ----------------------------
-
-function toggleHabit(index){
-
-    habits[index].completed=!habits[index].completed;
-
-    localStorage.setItem("habits",JSON.stringify(habits));
-
-    renderHabits();
-
-}
-
-window.toggleHabit=toggleHabit;
-
-// ----------------------------
-// Delete Habit
-// ----------------------------
-
-function deleteHabit(index){
-
-    habits.splice(index,1);
-
-    localStorage.setItem("habits",JSON.stringify(habits));
-
-    renderHabits();
-
-}
-
-window.deleteHabit=deleteHabit;
-
-// ----------------------------
+// ----------------------
 // Dashboard
-// ----------------------------
+// ----------------------
 
-function updateDashboard(){
+function updateDashboard() {
 
-    totalHabits.innerHTML=habits.length;
+    const total = habits.length;
 
-    const completed=habits.filter(h=>h.completed).length;
+    const completed = habits.filter(h => h.completed).length;
 
-    completedHabits.innerHTML=completed;
+    totalHabits.textContent = total;
 
-    streak.innerHTML=completed;
+    completedHabits.textContent = completed;
 
-    let percent=0;
+    todayHabits.textContent = total;
 
-    if(habits.length>0){
+    let percent = 0;
 
-        percent=(completed/habits.length)*100;
+    if (total > 0) {
+
+        percent = Math.round((completed / total) * 100);
 
     }
 
-    progress.style.width=percent+"%";
+    progressBar.style.width = percent + "%";
 
-    progressText.innerHTML=Math.round(percent)+"%";
+    progressText.textContent = percent + "%";
+
+    completionRate.textContent = percent + "%";
+
+    streak.textContent = completed;
+
+    bestStreak.textContent =
+        Math.max(completed, Number(bestStreak.textContent));
 
 }
 
-// ----------------------------
-// Dark Mode
-// ----------------------------
+// ----------------------
+// Theme
+// ----------------------
 
-themeBtn.onclick=()=>{
+themeBtn.addEventListener("click", () => {
 
     document.body.classList.toggle("dark");
 
-};
-
-// ----------------------------
-// Chart
-// ----------------------------
-
-const ctx=document.getElementById("habitChart");
-
-new Chart(ctx,{
-
-    type:"doughnut",
-
-    data:{
-
-        labels:["Completed","Remaining"],
-
-        datasets:[{
-
-            data:[0,100]
-
-        }]
-
-    }
+    localStorage.setItem(
+        "theme",
+        document.body.classList.contains("dark")
+            ? "dark"
+            : "light"
+    );
 
 });
 
-// ----------------------------
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+}
+
+// ----------------------
+// Start
+// ----------------------
 
 renderHabits();
+
+if (typeof renderHistory === "function") {
+    renderHistory(7);
+}
